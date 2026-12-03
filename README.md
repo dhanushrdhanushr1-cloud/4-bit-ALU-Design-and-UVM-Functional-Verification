@@ -1,132 +1,274 @@
-# 4-bit-ALU-Design-and-UVM-Functional-Verification
-4-bit ALU design and UVM-based functional verification using SystemVerilog and QuestaSim.
-Project Overview
 
-This project implements a 4-bit Arithmetic Logic Unit (ALU) using Verilog HDL and verifies its functionality using the Universal Verification Methodology (UVM).
+# 4-Bit ALU Design and UVM Functional Verification
 
-The verification environment is developed using SystemVerilog and simulated using QuestaSim 10.7c. The project focuses on transaction-based verification, automated checking, and functional coverage analysis.
+<p align="center">
+  <b>RTL Design | SystemVerilog | UVM | Functional Verification</b>
+</p>
 
-Objectives
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-Verilog%20%7C%20SystemVerilog-blue">
+  <img src="https://img.shields.io/badge/Verification-UVM%201.2-green">
+  <img src="https://img.shields.io/badge/Simulator-QuestaSim-orange">
+  <img src="https://img.shields.io/badge/Functional%20Coverage-100%25-brightgreen">
+</p>
 
-Design a 4-bit ALU using Verilog HDL.
+---
 
-Develop a reusable UVM-based verification environment.
+## 1. Project Overview
 
-Generate and apply test transactions using sequences.
+This project focuses on the design and functional verification of a 4-bit Arithmetic Logic Unit (ALU) using Verilog HDL and Universal Verification Methodology (UVM).
 
-Verify ALU functionality using a scoreboard.
+The ALU performs arithmetic and logical operations based on the selected opcode. A SystemVerilog-based UVM verification environment is developed to verify the functionality of the design.
 
-Measure functional coverage of ALU operations.
+The verification environment includes transaction generation, sequencing, driving, monitoring, scoreboard-based checking, and functional coverage collection.
 
+The complete simulation and verification process is carried out using QuestaSim 10.7c.
 
-Verification Architecture
+## 2. Project Objectives
 
-The UVM testbench consists of:
+- Design a 4-bit Arithmetic Logic Unit using Verilog HDL.
+- Develop a reusable UVM-based verification environment.
+- Generate test transactions using SystemVerilog sequences.
+- Verify DUT functionality using a scoreboard.
+- Monitor input and output transactions.
+- Measure functional coverage of ALU operations.
+- Analyze simulation waveforms and verification results.
+
+## 3. ALU Architecture
+
+The 4-bit ALU accepts two 4-bit operands and an operation-select signal. Depending on the opcode, it performs the corresponding arithmetic or logical operation.
+
+
+### Inputs and Outputs
+
+| Signal | Width | Description |
+|---|---|---|
+| A | 4-bit | First input operand |
+| B | 4-bit | Second input operand |
+| Opcode | As defined in RTL | Operation selection |
+| Result | As defined in RTL | ALU output |
+| Carry | 1-bit | Carry flag, if implemented |
+| Zero | 1-bit | Zero flag, if implemented |
+
+## 4. Supported ALU Operations
+
+Update the opcode mapping below according to your actual RTL implementation.
+
+| Opcode | Operation | Description |
+|---|---|---|
+| 000 | ADD | Addition |
+| 001 | SUB | Subtraction |
+| 010 | AND | Bitwise AND |
+| 011 | OR | Bitwise OR |
+| 100 | XOR | Bitwise XOR |
+| 101 | NOT | Bitwise NOT |
+| 110 | Shift Left | Logical left shift |
+| 111 | Shift Right | Logical right shift |
+
+## 5. UVM Verification Architecture
+
+The verification environment follows a modular UVM architecture.
+
+### UVM Components
+
+| Component | Function |
+|---|---|
+| Transaction | Defines input stimulus and transaction data |
+| Sequence | Generates ALU test transactions |
+| Sequencer | Controls transaction flow |
+| Driver | Drives transactions to the DUT |
+| Monitor | Observes DUT inputs and outputs |
+| Agent | Groups sequencer, driver and monitor |
+| Scoreboard | Compares expected and actual results |
+| Coverage | Collects functional coverage |
+| Environment | Integrates verification components |
+| Test | Configures and executes verification |
+
+
+## 6. Verification Methodology
+
+The project follows a transaction-based verification approach.
+
+1. The UVM test starts the verification environment.
+2. The sequence generates ALU transactions.
+3. The sequencer provides transactions to the driver.
+4. The driver applies inputs to the DUT.
+5. The ALU processes the selected operation.
+6. The monitor captures input and output transactions.
+7. The scoreboard compares actual outputs with expected results.
+8. The coverage component records functional coverage.
+9. The simulation completes after the test finishes.
+
+### Verification Flowchart
+<img width="865" height="866" alt="image" src="https://github.com/user-attachments/assets/8c73d6a6-cc96-4654-95f7-e4b38683a5d1" />
+
+
+## 7. Tools and Technologies
+
+| Tool / Technology | Purpose |
+|---|---|
+| Verilog HDL | RTL design |
+| SystemVerilog | Verification development |
+| UVM 1.2 | Verification methodology |
+| QuestaSim 10.7c | Compilation and simulation |
+| Windows | Development environment |
+
+## 8. Repository Structure
+
+```text
+ALU_UVM_Functional_Verification/
+│
+├── RTL/
+│   └── alu_4bit.v
+│
+├── testbench/
+│   ├── alu_interface.sv
+│   └── alu_uvm_tb.sv
+│
+├── uvm/
+│   ├── alu_transaction.sv
+│   ├── alu_sequence.sv
+│   ├── alu_sequencer.sv
+│   ├── alu_driver.sv
+│   ├── alu_monitor.sv
+│   ├── alu_scoreboard.sv
+│   ├── alu_coverage.sv
+│   ├── alu_agent.sv
+│   ├── alu_env.sv
+│   └── alu_test.sv
+│
+├── simulation/
+│   ├── compile.do
+│   ├── simulate.do
+│   └── waveform.do
+│
+├── waveforms/
+│   └── ALU_Main_Waveform.png
+│
+├── coverage/
+│   ├── coverage_summary.png
+│   └── alu_coverage.ucdb
+│
+├── documentation/
+│   ├── ALU_UVM_Verification_Report.pdf
+│   ├── Block_Diagram.png
+│   ├── UVM_Architecture.png
+│   └── Flowchart.png
+│
+├── results/
+│   ├── simulation_log.txt
+│   └── verification_summary.txt
+│
+├── README.md
+├── .gitignore
+└── LICENSE
+```
+
+## 9. Simulation and Compilation
 
-Transaction
+### Step 1: Open QuestaSim
 
-Sequence
+Navigate to the project directory.
 
-Sequencer
+```tcl
+cd E:/UVM_verification/ALU_Verification
+```
 
-Driver
+### Step 2: Compile RTL
 
-Monitor
+```tcl
+vlog alu_4bit.v
+```
 
-Agent
+### Step 3: Compile UVM Files
 
-Scoreboard
+```tcl
+vlog -mfcu -L uvm -work work +incdir+E:/QuestaSim/verilog_src/uvm-1.2/src alu_transaction.sv alu_sequence.sv alu_sequencer.sv alu_driver.sv alu_monitor.sv alu_scoreboard.sv alu_coverage.sv alu_agent.sv alu_env.sv alu_test.sv alu_uvm_tb.sv
+```
 
-Functional Coverage
+### Step 4: Load Simulation
 
-Environment
+```tcl
+vsim -suppress 3009 -voptargs=+acc -L uvm work.alu_uvm_tb
+```
 
-Test
+### Step 5: Run Simulation
 
-Tools and Technologies
+```tcl
+run -all
+```
 
-Verilog HDL
+### Step 6: Save Functional Coverage
 
-SystemVerilog
+```tcl
+coverage save alu_coverage.ucdb
+```
 
-Universal Verification Methodology (UVM 1.2)
+### Step 7: Generate HTML Coverage Report
 
-QuestaSim 10.7c
+```tcl
+vcover report -html -cvg -htmldir alu_coverage_report alu_coverage.ucdb
+```
 
-Windows OS
+## 10. Simulation Results
 
-Verification Methodology
+### Main Simulation Waveform
 
-Generate ALU input transactions.
+<img width="836" height="348" alt="image" src="https://github.com/user-attachments/assets/a2c72518-1018-4cc7-a4a2-c73fc74145b4" />
 
-Send transactions through the UVM sequencer.
 
-Drive inputs to the DUT using the driver.
+### UVM Simulation Output
+<img width="930" height="266" alt="image" src="https://github.com/user-attachments/assets/42eea506-a7b4-491b-be6b-5f37a28de537" />
 
-Monitor the DUT inputs and outputs.
 
-Compare actual and expected results using the scoreboard.
+### Functional Coverage Report
 
-Collect functional coverage.
+<img width="905" height="437" alt="image" src="https://github.com/user-attachments/assets/519e34eb-4db2-48b1-94fd-40cf17c74a7d" />
 
-Generate the final coverage report.
+## 11. Verification Summary
 
-Verification Results
+| Verification Parameter | Status |
+|---|---|
+| RTL Compilation | Successful |
+| UVM Compilation | Successful |
+| UVM Simulation | Completed |
+| Scoreboard Checking | Refer to simulation log |
+| Functional Coverage | 100% |
 
-Parameter
+**Functional Coverage Achieved: 100%**
 
-Result
+The functional coverage result indicates that all coverage goals defined in the implemented coverage model were achieved. It does not independently establish complete design correctness.
 
-RTL Compilation
+## 12. Future Enhancements
 
-Successful
+- Implement constrained-random verification.
+- Add SystemVerilog Assertions (SVA).
+- Introduce cross coverage for operands and opcodes.
+- Improve corner-case verification.
+- Add RTL code coverage analysis.
+- Develop automated regression testing.
+- Extend the design to a parameterized ALU.
 
-UVM Compilation
+## 13. Key Learning Outcomes
 
-Successful
+- RTL design using Verilog HDL.
+- SystemVerilog-based verification.
+- UVM testbench architecture and components.
+- Transaction-based verification.
+- Scoreboard-based functional checking.
+- Functional coverage analysis.
+- Simulation debugging using QuestaSim.
 
-UVM Simulation
+## 14. Author
 
-Completed
+**M.Tech – VLSI Design and Embedded Systems**
 
-Functional Coverage
+**Project Domain:** ASIC Design Verification
 
-100%
+**Technologies:** Verilog | SystemVerilog | UVM | QuestaSim
 
-Scoreboard
+---
 
-See simulation log
-
-Project Outputs
-
-RTL source code
-
-UVM verification environment
-
-Simulation scripts
-
-Main simulation waveform
-
-Functional coverage report
-
-
-
-Future Enhancements
-
-Add constrained-random verification.
-
-Implement assertion-based verification.
-
-Improve functional coverage using cross coverage.
-
-Add additional corner-case scenarios.
-
-Extend the verification environment for parameterized ALU designs.
-
-Author
-
-M.Tech – VLSI Design and Embedded Systems
-
-Project Type
-
-ASIC Design Verification | UVM | SystemVerilog | Functional Coverage
+<p align="center">
+  <b>End of Project Documentation</b>
+</p>
